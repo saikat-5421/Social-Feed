@@ -6,14 +6,14 @@ import { addComment } from "@/app/actions";
 export function CommentForm({ postId }: { postId: string }) {
   const formRef = useRef<HTMLFormElement>(null);
 
-  return (
+    return (
     <form
       ref={formRef}
       action={async (formData) => {
         await addComment(formData);
         formRef.current?.reset();
       }}
-      className="flex gap-2"
+      className="card flex items-center gap-2 p-3"
     >
       <input type="hidden" name="postId" value={postId} />
       <input
@@ -21,9 +21,9 @@ export function CommentForm({ postId }: { postId: string }) {
         maxLength={280}
         required
         placeholder="Write a comment"
-        className="flex-1 rounded border p-2"
+        className="input border-transparent bg-zinc-100 focus:bg-white"
       />
-      <button type="submit" className="rounded bg-black px-4 py-2 text-white">
+      <button type="submit" className="btn-primary shrink-0">
         Reply
       </button>
     </form>

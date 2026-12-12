@@ -45,29 +45,35 @@ export function CreatePost() {
     }
   }
 
-  return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-2 rounded border p-4">
+    return (
+    <form onSubmit={handleSubmit} className="card space-y-3">
       <textarea
         name="content"
         maxLength={500}
-        placeholder="What's happening?"
-        className="w-full rounded border p-2"
         rows={3}
+        placeholder="What's happening?"
+        className="input resize-none border-transparent bg-transparent px-0 text-base focus:border-transparent focus:bg-transparent focus:ring-0"
       />
-      <input
-        type="file"
-        name="image"
-        accept="image/jpeg,image/png,image/webp,image/gif"
-        className="text-sm"
-      />
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <button
-        type="submit"
-        disabled={pending}
-        className="self-end rounded bg-black px-4 py-2 text-white disabled:opacity-50"
-      >
-        {pending ? "Posting..." : "Post"}
-      </button>
+
+      {error && (
+        <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-600">{error}</p>
+      )}
+
+      <div className="flex items-center justify-between border-t border-zinc-100 pt-3">
+        <label className="pill cursor-pointer text-indigo-600 hover:bg-indigo-50">
+          📷 Add image
+          <input
+            type="file"
+            name="image"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            className="sr-only"
+          />
+        </label>
+
+        <button type="submit" disabled={pending} className="btn-primary">
+          {pending ? "Posting..." : "Post"}
+        </button>
+      </div>
     </form>
   );
 }

@@ -18,7 +18,7 @@ export function LikeButton({ postId, initialLiked, initialCount }: Props) {
     })
   );
 
-  return (
+    return (
     <form
       action={async (formData) => {
         setOptimistic(null);
@@ -28,9 +28,20 @@ export function LikeButton({ postId, initialLiked, initialCount }: Props) {
       <input type="hidden" name="postId" value={postId} />
       <button
         type="submit"
-        className={`text-sm ${state.liked ? "font-semibold text-red-600" : "text-gray-600"}`}
+        className={`pill ${
+          state.liked
+            ? "bg-rose-50 text-rose-600 hover:bg-rose-100"
+            : "text-zinc-500 hover:bg-zinc-100"
+        }`}
       >
-        {state.liked ? "♥" : "♡"} {state.count}
+        <span
+          className={`text-base transition-transform duration-200 ${
+            state.liked ? "scale-125" : "scale-100"
+          }`}
+        >
+          {state.liked ? "♥" : "♡"}
+        </span>
+        <span className="tabular-nums">{state.count}</span>
       </button>
     </form>
   );

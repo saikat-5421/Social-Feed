@@ -3,6 +3,8 @@ import { PostCard } from "@/components/post-card";
 import { CommentForm } from "@/components/comment-form";
 import { getOrCreateDbUser } from "@/lib/current-user";
 import { prisma } from "@/lib/prisma";
+import { Header } from "@/components/header";
+import Link from "next/link";
 
 export default async function PostPage({
   params,
@@ -33,25 +35,52 @@ export default async function PostPage({
     likedByMe: Array.isArray(likes) && likes.length > 0,
   };
 
-  return (
-    <main className="mx-auto max-w-xl space-y-6 p-6">
-      <ul>
-        <PostCard post={postWithLike} />
-      </ul>
+    return (
+    <>
+      {me && <Header userId={me.id} />}
 
-      {me && <CommentForm postId={post.id} />}
+      <main className="page-shell">
+        <Link href="/" className="text-sm font-medium text-indigo-600 hover:underline">
+          ← Back to feed
+        </Link>
 
-      <section className="space-y-3">
-        <h2 className="font-semibold">Comments</h2>
-        {comments.length === 0 && <p className="text-gray-500">No comments yet.</p>}
-        {comments.map((c) => (
-          <div key={c.id} className="rounded border p-3">
-            <p className="text-sm font-semibold">@{c.author.username}</p>
-            <p className="mt-1 whitespace-pre-wrap">{c.body}</p>
-            <p className="mt-1 text-xs text-gray-500">{c.createdAt.toLocaleString()}</p>
-          </div>
-        ))}
-      </section>
-    </main>
+        <ul className="space-y-4">
+          <PostCard post={postWithLike} />
+        </ul>
+
+        {me && <CommentForm postId={post.id} />}
+
+        <section className="space-y-3">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">
+            Comments · {comments.length}
+          </h2>
+
+          {comments.length === 0 && (
+            <p className="card text-center text-sm text-zinc-500">
+              No comments yet. Start the conversation.
+            </p>
+          )}
+
+          {comments.map((comment) => (
+            <div key={comment.id} className="card flex gap-3 p-4">
+              <div className="avatar h-8 w-8 text-xs">
+                {comment.author.username.charAt(0).toUpperCase()}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm">
+                  <span className="font-semibold">@{comment.author.username}</span>
+                  <time className="ml-2 text-xs text-zinc-400">
+                    {comment.createdAt.toLocaleString()}
+                  </time>
+                </p>
+                <p className="mt-1 whitespace-pre-wrap text-[15px] text-zinc-800">
+                  {comment.body}
+                </p>
+              </div>
+            </div>
+          ))}
+        </section>
+      </main>
+    </>
   );
 }

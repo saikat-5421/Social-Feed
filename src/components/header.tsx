@@ -2,28 +2,34 @@ import Link from "next/link";
 import { UserButton } from "@clerk/nextjs";
 import { prisma } from "@/lib/prisma";
 
-export async function Header({ userId, username }: { userId: string; username: string }) {
+export async function Header({ userId }: { userId: string }) {
   const unread = await prisma.notification.count({
     where: { recipientId: userId, read: false },
   });
 
   return (
-    <div className="flex items-center justify-between">
-      <h1 className="text-xl font-bold">Welcome, {username}</h1>
-      <div className="flex items-center gap-4">
-        <Link href="/people" className="text-sm underline">
-          People
+    <header className="sticky top-0 z-10 border-b border-zinc-200/70 bg-white/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-xl items-center justify-between px-4 py-3">
+        <Link
+          href="/"
+          className="bg-linear-to-r from-indigo-500 to-violet-500 bg-clip-text text-lg font-extrabold tracking-tight text-transparent"
+        >
+          Social Feed
         </Link>
-        <Link href="/notifications" className="text-sm underline">
-          Notifications
-          {unread > 0 && (
-            <span className="ml-1 rounded-full bg-red-600 px-2 py-0.5 text-xs text-white">
-              {unread}
-            </span>
-          )}
-        </Link>
-        <UserButton />
+
+        <nav className="flex items-center gap-1">
+          <Link href="/people" className="nav-link">
+            People
+          </Link>
+          <Link href="/notifications" className="nav-link">
+            Alerts
+            {unread > 0 && <span className="badge">{unread}</span>}
+          </Link>
+          <div className="ml-2">
+            <UserButton />
+          </div>
+        </nav>
       </div>
-    </div>
+    </header>
   );
 }

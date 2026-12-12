@@ -19,30 +19,48 @@ export default async function HomePage({
 
   const { posts, nextCursor } = await getFeedPage(me.id, cursor);
 
-  return (
-    <main className="mx-auto max-w-xl space-y-6 p-6">
-      <Header userId={me.id} username={me.username} />
+      return (
+    <div className="feed-dark">
+      <Header userId={me.id} />
 
-      <CreatePost />
+      <main className="page-shell">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight text-zinc-800">Home</h2>
+          <p className="text-sm text-zinc-500">Signed in as @{me.username}</p>
+        </div>
 
-      <ul className="space-y-4">
-        {posts.map((post) => (
-          <PostCard key={post.id} post={post} />
-        ))}
-      </ul>
+        <CreatePost />
 
-      {posts.length === 0 && (
-        <p className="text-gray-500">No posts yet. Follow someone to see their posts here.</p>
-      )}
+        {posts.length === 0 && (
+          <div className="card text-center">
+            <p className="font-semibold">Your feed is quiet</p>
+            <p className="mt-1 text-sm text-zinc-500">
+              Follow people from the{" "}
+              <Link href="/people" className="font-medium text-zinc-800 hover:underline">
+                People
+              </Link>{" "}
+              page to see their posts here.
+            </p>
+          </div>
+        )}
 
-      {nextCursor && (
-        <Link
-          href={`/?beforeDate=${nextCursor.createdAt.toISOString()}&beforeId=${nextCursor.id}`}
-          className="block text-center text-sm underline"
-        >
-          Load more
-        </Link>
-      )}
-    </main>
+        <ul className="space-y-4">
+          {posts.map((post) => (
+            <PostCard key={post.id} post={post} />
+          ))}
+        </ul>
+
+        {nextCursor && (
+          <div className="flex justify-center">
+            <Link
+              href={`/?beforeDate=${nextCursor.createdAt.toISOString()}&beforeId=${nextCursor.id}`}
+              className="btn-ghost"
+            >
+              Load more
+            </Link>
+          </div>
+        )}
+      </main>
+    </div>
   );
 }

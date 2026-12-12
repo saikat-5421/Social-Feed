@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #18181b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #272626;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-zinc-50 text-zinc-900 antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .page-shell {
+    @apply mx-auto max-w-xl space-y-6 px-4 py-8;
+  }
+
+  .card {
+    @apply rounded-2xl border border-zinc-200/70 bg-white p-5 shadow-sm transition hover:shadow-md;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-linear-to-r from-indigo-500 to-violet-500 px-5 py-2 text-sm font-semibold text-white shadow-sm transition hover:shadow-md hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-sm outline-none transition placeholder:text-zinc-400 focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition;
+  }
+
+  .nav-link {
+    @apply rounded-full px-3 py-1.5 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900;
+  }
+
+  .avatar {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-indigo-400 to-violet-500 text-sm font-bold text-white shadow-sm;
+  }
+
+  .badge {
+    @apply ml-1 inline-flex min-w-5 justify-center rounded-full bg-rose-500 px-1.5 text-xs font-bold leading-5 text-white;
+  }
+
+    .feed-dark {
+    @apply min-h-screen bg-linear-to-b from-zinc-950 via-zinc-900 to-zinc-950 text-zinc-100;
+  }
+
+  .feed-dark header {
+    @apply border-zinc-800 bg-zinc-950/80;
+  }
+
+  .feed-dark .card {
+    @apply border-zinc-800 bg-zinc-900 shadow-none hover:shadow-lg hover:shadow-black/40;
+  }
+
+  .feed-dark .avatar {
+    @apply from-indigo-500 to-violet-600;
+  }
+
+  .feed-dark .btn-ghost {
+    @apply border-zinc-700 bg-zinc-800 text-zinc-200 hover:bg-zinc-700;
+  }
+
+  .feed-dark .nav-link {
+    @apply text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100;
+  }
+
+  .feed-dark .pill:hover {
+    @apply bg-zinc-800;
+  }
+
+  .feed-dark .input {
+    @apply border-zinc-700 bg-zinc-800 text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500 focus:bg-zinc-800 focus:ring-indigo-500/20;
+  }
+
+  .feed-dark textarea.input {
+    @apply border-transparent bg-transparent focus:border-transparent focus:ring-0;
+  }
+
+  .feed-dark .text-zinc-900,
+  .feed-dark .text-zinc-800 {
+    @apply text-zinc-100;
+  }
+
+  .feed-dark .text-zinc-700 {
+    @apply text-zinc-300;
+  }
+
+  .feed-dark .text-zinc-600,
+  .feed-dark .text-zinc-500 {
+    @apply text-zinc-400;
+  }
+
+  .feed-dark .text-zinc-400 {
+    @apply text-zinc-500;
+  }
+
+  .feed-dark .text-indigo-600 {
+    @apply text-indigo-400;
+  }
+
+  .feed-dark .text-rose-600 {
+    @apply text-rose-400;
+  }
+
+  .feed-dark .border-zinc-100,
+  .feed-dark .border-zinc-200 {
+    @apply border-zinc-800;
+  }
+
+  .feed-dark .bg-white {
+    @apply bg-zinc-900;
+  }
+
+  .feed-dark .bg-zinc-100 {
+    @apply bg-zinc-800;
+  }
+
+  .feed-dark .bg-rose-50 {
+    @apply bg-rose-500/15;
+  }
+
+  .feed-dark .bg-indigo-50\/60 {
+    @apply bg-indigo-500/10;
+  }
+
+  .feed-dark .border-indigo-200 {
+    @apply border-indigo-500/40;
+  }
 }

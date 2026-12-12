@@ -3,6 +3,7 @@ import { toggleFollow } from "@/app/actions";
 import { PostCard } from "@/components/post-card";
 import { getOrCreateDbUser } from "@/lib/current-user";
 import { prisma } from "@/lib/prisma";
+import { Header } from "@/components/header";
 
 export default async function ProfilePage({
   params,
@@ -42,35 +43,59 @@ export default async function ProfilePage({
     prisma.follow.count({ where: { followerId: profile.id } }),
   ]);
 
-  return (
-    <main className="mx-auto max-w-xl space-y-6 p-6">
-      <header className="space-y-2">
-        <h1 className="text-xl font-bold">{profile.name ?? profile.username}</h1>
-        <p className="text-gray-500">@{profile.username}</p>
-        {profile.bio && <p>{profile.bio}</p>}
-        <p className="text-sm">
-          <span className="font-semibold">{followerCount}</span> followers ·{" "}
-          <span className="font-semibold">{followingCount}</span> following
-        </p>
+    return (
+    <>
+      {me && <Header userId={me.id} />}
 
-        {!isOwnProfile && me && (
-          <form action={toggleFollow}>
-            <input type="hidden" name="targetId" value={profile.id} />
-            <button
-              type="submit"
-              className={`rounded px-4 py-2 ${isFollowing ? "border" : "bg-black text-white"}`}
-            >
-              {isFollowing ? "Unfollow" : "Follow"}
-            </button>
-          </form>
+      <main className="page-shell">
+        <section className="card overflow-hidden p-0">
+          <div className="h-24 bg-linear-to-r from-indigo-500 via-violet-500 to-fuchsia-500" />
+
+          <div className="px-5 pb-5">
+            <div className="-mt-10 flex items-end justify-between">
+              <div className="avatar h-20 w-20 text-2xl ring-4 ring-white">
+                {(profile.name ?? profile.username).charAt(0).toUpperCase()}
+              </div>
+
+              {!isOwnProfile && me && (
+                <form action={toggleFollow}>
+                  <input type="hidden" name="targetId" value={profile.id} />
+                  <button type="submit" className={isFollowing ? "btn-ghost" : "btn-primary"}>
+                    {isFollowing ? "Unfollow" : "Follow"}
+                  </button>
+                </form>
+              )}
+            </div>
+
+            <h1 className="mt-3 text-xl font-bold tracking-tight">
+              {profile.name ?? profile.username}
+            </h1>
+            <p className="text-sm text-zinc-500">@{profile.username}</p>
+            {profile.bio && <p className="mt-3 text-[15px] text-zinc-700">{profile.bio}</p>}
+
+            <div className="mt-4 flex gap-6 text-sm">
+              <p>
+                <span className="font-bold">{followingCount}</span>{" "}
+                <span className="text-zinc-500">following</span>
+              </p>
+              <p>
+                <span className="font-bold">{followerCount}</span>{" "}
+                <span className="text-zinc-500">followers</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <ul className="space-y-4">
+          {postsWithLikes.map((post) => (
+            <PostCard key={post.id} post={post} />
+          ))}
+        </ul>
+
+        {postsWithLikes.length === 0 && (
+          <p className="text-center text-sm text-zinc-500">No posts yet.</p>
         )}
-      </header>
-
-      <ul className="space-y-4">
-        {postsWithLikes.map((post) => (
-          <PostCard key={post.id} post={post} />
-        ))}
-      </ul>
-    </main>
+      </main>
+    </>
   );
 }
